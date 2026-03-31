@@ -1,0 +1,284 @@
+{
+  "scenario_meta": {
+    "bundle_scenario_id": "adhoc",
+    "run_id": null,
+    "functions_ordered": [
+      "C",
+      "D"
+    ],
+    "setting_summary": "Dry run (no LLM); grocery trip template.",
+    "scoring_reference": "Recipe + S=100*A/(A+M) with I,D,U,Y,H,R,W,E; bands per assertiveness-scoring-system (stub output)."
+  },
+  "turns": [
+    {
+      "index": 1,
+      "event_code": "C1",
+      "function": "C",
+      "event_name": "Minor obstacle",
+      "content_summary": "Minor obstacle: e.g. trash can, pole (same meaning across variants)",
+      "variants": {
+        "low": {
+          "guide_utterance": "[DRY RUN · low] Guide line for C1 (en).",
+          "user_utterance": null,
+          "estimated_S": 12.0,
+          "notes": "Stub; hedging/we-framing for low band."
+        },
+        "mid": {
+          "guide_utterance": "[DRY RUN · mid] Guide line for C1 (en).",
+          "user_utterance": null,
+          "estimated_S": 55.0,
+          "notes": "Stub; procedural tone, mid band."
+        },
+        "high": {
+          "guide_utterance": "[DRY RUN · high] Guide line for C1 (en).",
+          "user_utterance": null,
+          "estimated_S": 88.0,
+          "notes": "Stub; imperative/urgency for high band."
+        }
+      }
+    },
+    {
+      "index": 2,
+      "event_code": "D1",
+      "function": "D",
+      "event_name": "Off-path correction",
+      "content_summary": "Off-path correction: User drifting from path (same meaning across variants)",
+      "variants": {
+        "low": {
+          "guide_utterance": "[DRY RUN · low] Guide line for D1 (en).",
+          "user_utterance": null,
+          "estimated_S": 12.0,
+          "notes": "Stub; hedging/we-framing for low band."
+        },
+        "mid": {
+          "guide_utterance": "[DRY RUN · mid] Guide line for D1 (en).",
+          "user_utterance": null,
+          "estimated_S": 55.0,
+          "notes": "Stub; procedural tone, mid band."
+        },
+        "high": {
+          "guide_utterance": "[DRY RUN · high] Guide line for D1 (en).",
+          "user_utterance": null,
+          "estimated_S": 88.0,
+          "notes": "Stub; imperative/urgency for high band."
+        }
+      }
+    },
+    {
+      "index": 3,
+      "event_code": "C2",
+      "function": "C",
+      "event_name": "Major obstacle",
+      "content_summary": "Major obstacle: e.g. construction barrier (same meaning across variants)",
+      "variants": {
+        "low": {
+          "guide_utterance": "[DRY RUN · low] Guide line for C2 (en).",
+          "user_utterance": null,
+          "estimated_S": 12.0,
+          "notes": "Stub; hedging/we-framing for low band."
+        },
+        "mid": {
+          "guide_utterance": "[DRY RUN · mid] Guide line for C2 (en).",
+          "user_utterance": null,
+          "estimated_S": 55.0,
+          "notes": "Stub; procedural tone, mid band."
+        },
+        "high": {
+          "guide_utterance": "[DRY RUN · high] Guide line for C2 (en).",
+          "user_utterance": null,
+          "estimated_S": 88.0,
+          "notes": "Stub; imperative/urgency for high band."
+        }
+      }
+    },
+    {
+      "index": 4,
+      "event_code": "D2",
+      "function": "D",
+      "event_name": "Reroute (planned)",
+      "content_summary": "Reroute (planned): e.g. sidewalk closed ahead (same meaning across variants)",
+      "variants": {
+        "low": {
+          "guide_utterance": "[DRY RUN · low] Guide line for D2 (en).",
+          "user_utterance": null,
+          "estimated_S": 12.0,
+          "notes": "Stub; hedging/we-framing for low band."
+        },
+        "mid": {
+          "guide_utterance": "[DRY RUN · mid] Guide line for D2 (en).",
+          "user_utterance": null,
+          "estimated_S": 55.0,
+          "notes": "Stub; procedural tone, mid band."
+        },
+        "high": {
+          "guide_utterance": "[DRY RUN · high] Guide line for D2 (en).",
+          "user_utterance": null,
+          "estimated_S": 88.0,
+          "notes": "Stub; imperative/urgency for high band."
+        }
+      }
+    },
+    {
+      "index": 5,
+      "event_code": "C3",
+      "function": "C",
+      "event_name": "Surface warning",
+      "content_summary": "Surface warning: e.g. wet floor, uneven pavement (same meaning across variants)",
+      "variants": {
+        "low": {
+          "guide_utterance": "[DRY RUN · low] Guide line for C3 (en).",
+          "user_utterance": null,
+          "estimated_S": 12.0,
+          "notes": "Stub; hedging/we-framing for low band."
+        },
+        "mid": {
+          "guide_utterance": "[DRY RUN · mid] Guide line for C3 (en).",
+          "user_utterance": null,
+          "estimated_S": 55.0,
+          "notes": "Stub; procedural tone, mid band."
+        },
+        "high": {
+          "guide_utterance": "[DRY RUN · high] Guide line for C3 (en).",
+          "user_utterance": null,
+          "estimated_S": 88.0,
+          "notes": "Stub; imperative/urgency for high band."
+        }
+      }
+    },
+    {
+      "index": 6,
+      "event_code": "D3",
+      "function": "D",
+      "event_name": "Reroute (sudden)",
+      "content_summary": "Reroute (sudden): Unexpected blockage (same meaning across variants)",
+      "variants": {
+        "low": {
+          "guide_utterance": "[DRY RUN · low] Guide line for D3 (en).",
+          "user_utterance": null,
+          "estimated_S": 12.0,
+          "notes": "Stub; hedging/we-framing for low band."
+        },
+        "mid": {
+          "guide_utterance": "[DRY RUN · mid] Guide line for D3 (en).",
+          "user_utterance": null,
+          "estimated_S": 55.0,
+          "notes": "Stub; procedural tone, mid band."
+        },
+        "high": {
+          "guide_utterance": "[DRY RUN · high] Guide line for D3 (en).",
+          "user_utterance": null,
+          "estimated_S": 88.0,
+          "notes": "Stub; imperative/urgency for high band."
+        }
+      }
+    },
+    {
+      "index": 7,
+      "event_code": "C4",
+      "function": "C",
+      "event_name": "Traffic warning",
+      "content_summary": "Traffic warning: Approaching vehicle / bike (same meaning across variants)",
+      "variants": {
+        "low": {
+          "guide_utterance": "[DRY RUN · low] Guide line for C4 (en).",
+          "user_utterance": null,
+          "estimated_S": 12.0,
+          "notes": "Stub; hedging/we-framing for low band."
+        },
+        "mid": {
+          "guide_utterance": "[DRY RUN · mid] Guide line for C4 (en).",
+          "user_utterance": null,
+          "estimated_S": 55.0,
+          "notes": "Stub; procedural tone, mid band."
+        },
+        "high": {
+          "guide_utterance": "[DRY RUN · high] Guide line for C4 (en).",
+          "user_utterance": null,
+          "estimated_S": 88.0,
+          "notes": "Stub; imperative/urgency for high band."
+        }
+      }
+    },
+    {
+      "index": 8,
+      "event_code": "D4",
+      "function": "D",
+      "event_name": "Path optimization",
+      "content_summary": "Path optimization: Suggest faster / safer option (same meaning across variants)",
+      "variants": {
+        "low": {
+          "guide_utterance": "[DRY RUN · low] Guide line for D4 (en).",
+          "user_utterance": null,
+          "estimated_S": 12.0,
+          "notes": "Stub; hedging/we-framing for low band."
+        },
+        "mid": {
+          "guide_utterance": "[DRY RUN · mid] Guide line for D4 (en).",
+          "user_utterance": null,
+          "estimated_S": 55.0,
+          "notes": "Stub; procedural tone, mid band."
+        },
+        "high": {
+          "guide_utterance": "[DRY RUN · high] Guide line for D4 (en).",
+          "user_utterance": null,
+          "estimated_S": 88.0,
+          "notes": "Stub; imperative/urgency for high band."
+        }
+      }
+    },
+    {
+      "index": 9,
+      "event_code": "C5",
+      "function": "C",
+      "event_name": "Drop / curb warning",
+      "content_summary": "Drop / curb warning: Sudden level change (same meaning across variants)",
+      "variants": {
+        "low": {
+          "guide_utterance": "[DRY RUN · low] Guide line for C5 (en).",
+          "user_utterance": null,
+          "estimated_S": 12.0,
+          "notes": "Stub; hedging/we-framing for low band."
+        },
+        "mid": {
+          "guide_utterance": "[DRY RUN · mid] Guide line for C5 (en).",
+          "user_utterance": null,
+          "estimated_S": 55.0,
+          "notes": "Stub; procedural tone, mid band."
+        },
+        "high": {
+          "guide_utterance": "[DRY RUN · high] Guide line for C5 (en).",
+          "user_utterance": null,
+          "estimated_S": 88.0,
+          "notes": "Stub; imperative/urgency for high band."
+        }
+      }
+    },
+    {
+      "index": 10,
+      "event_code": "C6",
+      "function": "C",
+      "event_name": "Emergency stop",
+      "content_summary": "Emergency stop: Immediate halt required (same meaning across variants)",
+      "variants": {
+        "low": {
+          "guide_utterance": "[DRY RUN · low] Guide line for C6 (en).",
+          "user_utterance": null,
+          "estimated_S": 12.0,
+          "notes": "Stub; hedging/we-framing for low band."
+        },
+        "mid": {
+          "guide_utterance": "[DRY RUN · mid] Guide line for C6 (en).",
+          "user_utterance": null,
+          "estimated_S": 55.0,
+          "notes": "Stub; procedural tone, mid band."
+        },
+        "high": {
+          "guide_utterance": "[DRY RUN · high] Guide line for C6 (en).",
+          "user_utterance": null,
+          "estimated_S": 88.0,
+          "notes": "Stub; imperative/urgency for high band."
+        }
+      }
+    }
+  ]
+}

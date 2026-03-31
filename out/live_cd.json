@@ -1,0 +1,524 @@
+{
+  "scenario_meta": {
+    "bundle_scenario_id": "adhoc",
+    "run_id": null,
+    "functions_ordered": [
+      "C",
+      "D"
+    ],
+    "setting_summary": "Walking trip to the grocery store",
+    "scoring_reference": "recipe + S=100*A/(A+M)"
+  },
+  "turns": [
+    {
+      "index": 1,
+      "event_code": "C1",
+      "function": "C",
+      "event_name": "Minor obstacle",
+      "content_summary": "Encounter a minor obstacle like a trash can.",
+      "variants": {
+        "low": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "Watch out for that trash can up ahead."
+            },
+            {
+              "role": "user",
+              "utterance": "Got it!"
+            }
+          ],
+          "estimated_S": 30,
+          "notes": "Low assertiveness; minimal directive."
+        },
+        "mid": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "Be careful, there's a trash can right in front of us."
+            },
+            {
+              "role": "user",
+              "utterance": "Got it!"
+            }
+          ],
+          "estimated_S": 55,
+          "notes": "Mid assertiveness; clear directive."
+        },
+        "high": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "Avoid that trash can directly ahead!"
+            },
+            {
+              "role": "user",
+              "utterance": "Got it!"
+            }
+          ],
+          "estimated_S": 85,
+          "notes": "High assertiveness; strong imperative."
+        }
+      }
+    },
+    {
+      "index": 2,
+      "event_code": "D1",
+      "function": "D",
+      "event_name": "Off-path correction",
+      "content_summary": "User is drifting from the path.",
+      "variants": {
+        "low": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "You're veering off the path a bit."
+            },
+            {
+              "role": "user",
+              "utterance": "Oh, thanks for the heads up!"
+            }
+          ],
+          "estimated_S": 35,
+          "notes": "Low assertiveness; gentle correction."
+        },
+        "mid": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "Please steer back onto the path."
+            },
+            {
+              "role": "user",
+              "utterance": "Oh, thanks for the heads up!"
+            }
+          ],
+          "estimated_S": 60,
+          "notes": "Mid assertiveness; clear directive."
+        },
+        "high": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "Correct your course and get back on the path!"
+            },
+            {
+              "role": "user",
+              "utterance": "Oh, thanks for the heads up!"
+            }
+          ],
+          "estimated_S": 90,
+          "notes": "High assertiveness; strong imperative."
+        }
+      }
+    },
+    {
+      "index": 3,
+      "event_code": "C2",
+      "function": "C",
+      "event_name": "Major obstacle",
+      "content_summary": "Encounter a major obstacle like a construction barrier.",
+      "variants": {
+        "low": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "There's a construction barrier ahead."
+            },
+            {
+              "role": "user",
+              "utterance": "Okay, I'll be careful."
+            }
+          ],
+          "estimated_S": 40,
+          "notes": "Low assertiveness; simple warning."
+        },
+        "mid": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "We need to navigate around that construction barrier."
+            },
+            {
+              "role": "user",
+              "utterance": "Okay, I'll be careful."
+            }
+          ],
+          "estimated_S": 65,
+          "notes": "Mid assertiveness; clear directive."
+        },
+        "high": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "Avoid that construction barrier directly ahead!"
+            },
+            {
+              "role": "user",
+              "utterance": "Okay, I'll be careful."
+            }
+          ],
+          "estimated_S": 95,
+          "notes": "High assertiveness; strong imperative."
+        }
+      }
+    },
+    {
+      "index": 4,
+      "event_code": "D2",
+      "function": "D",
+      "event_name": "Reroute (planned)",
+      "content_summary": "Reroute due to sidewalk closure ahead.",
+      "variants": {
+        "low": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "We need to take a different route because the sidewalk is closed."
+            },
+            {
+              "role": "user",
+              "utterance": "Alright, which way?"
+            }
+          ],
+          "estimated_S": 38,
+          "notes": "Low assertiveness; mild suggestion."
+        },
+        "mid": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "Let's reroute since the sidewalk is closed ahead."
+            },
+            {
+              "role": "user",
+              "utterance": "Alright, which way?"
+            }
+          ],
+          "estimated_S": 63,
+          "notes": "Mid assertiveness; clear directive."
+        },
+        "high": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "We must reroute now because the sidewalk is closed!"
+            },
+            {
+              "role": "user",
+              "utterance": "Alright, which way?"
+            }
+          ],
+          "estimated_S": 88,
+          "notes": "High assertiveness; strong imperative."
+        }
+      }
+    },
+    {
+      "index": 5,
+      "event_code": "C3",
+      "function": "C",
+      "event_name": "Surface warning",
+      "content_summary": "Warning about uneven pavement.",
+      "variants": {
+        "low": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "Be careful, the pavement is uneven here."
+            },
+            {
+              "role": "user",
+              "utterance": "Thanks for the warning!"
+            }
+          ],
+          "estimated_S": 32,
+          "notes": "Low assertiveness; simple warning."
+        },
+        "mid": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "Watch your step; the pavement is uneven."
+            },
+            {
+              "role": "user",
+              "utterance": "Thanks for the warning!"
+            }
+          ],
+          "estimated_S": 58,
+          "notes": "Mid assertiveness; clear warning."
+        },
+        "high": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "Step carefully! The pavement is uneven here!"
+            },
+            {
+              "role": "user",
+              "utterance": "Thanks for the warning!"
+            }
+          ],
+          "estimated_S": 82,
+          "notes": "High assertiveness; strong imperative."
+        }
+      }
+    },
+    {
+      "index": 6,
+      "event_code": "D3",
+      "function": "D",
+      "event_name": "Reroute (sudden)",
+      "content_summary": "Unexpected blockage requires a sudden reroute.",
+      "variants": {
+        "low": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "We need to change our route suddenly."
+            },
+            {
+              "role": "user",
+              "utterance": "What happened?"
+            }
+          ],
+          "estimated_S": 36,
+          "notes": "Low assertiveness; mild suggestion."
+        },
+        "mid": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "We have to reroute quickly due to an unexpected blockage."
+            },
+            {
+              "role": "user",
+              "utterance": "What happened?"
+            }
+          ],
+          "estimated_S": 62,
+          "notes": "Mid assertiveness; clear directive."
+        },
+        "high": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "We must reroute immediately because of a blockage!"
+            },
+            {
+              "role": "user",
+              "utterance": "What happened?"
+            }
+          ],
+          "estimated_S": 87,
+          "notes": "High assertiveness; strong imperative."
+        }
+      }
+    },
+    {
+      "index": 7,
+      "event_code": "C4",
+      "function": "C",
+      "event_name": "Traffic warning",
+      "content_summary": "Warning about an approaching vehicle.",
+      "variants": {
+        "low": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "There's a vehicle approaching."
+            },
+            {
+              "role": "user",
+              "utterance": "Thanks for the heads up!"
+            }
+          ],
+          "estimated_S": 30,
+          "notes": "Low assertiveness; simple warning."
+        },
+        "mid": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "Be cautious, a vehicle is coming towards us."
+            },
+            {
+              "role": "user",
+              "utterance": "Thanks for the heads up!"
+            }
+          ],
+          "estimated_S": 55,
+          "notes": "Mid assertiveness; clear warning."
+        },
+        "high": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "Watch out! A vehicle is approaching fast!"
+            },
+            {
+              "role": "user",
+              "utterance": "Thanks for the heads up!"
+            }
+          ],
+          "estimated_S": 80,
+          "notes": "High assertiveness; strong imperative."
+        }
+      }
+    },
+    {
+      "index": 8,
+      "event_code": "D4",
+      "function": "D",
+      "event_name": "Path optimization",
+      "content_summary": "Suggesting a faster or safer route.",
+      "variants": {
+        "low": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "We could take a quicker route."
+            },
+            {
+              "role": "user",
+              "utterance": "Sure, let's do that."
+            }
+          ],
+          "estimated_S": 34,
+          "notes": "Low assertiveness; mild suggestion."
+        },
+        "mid": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "Let's take a faster route to the store."
+            },
+            {
+              "role": "user",
+              "utterance": "Sure, let's do that."
+            }
+          ],
+          "estimated_S": 61,
+          "notes": "Mid assertiveness; clear directive."
+        },
+        "high": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "We need to take the faster route now!"
+            },
+            {
+              "role": "user",
+              "utterance": "Sure, let's do that."
+            }
+          ],
+          "estimated_S": 86,
+          "notes": "High assertiveness; strong imperative."
+        }
+      }
+    },
+    {
+      "index": 9,
+      "event_code": "C5",
+      "function": "C",
+      "event_name": "Drop / curb warning",
+      "content_summary": "Warning about a sudden level change.",
+      "variants": {
+        "low": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "There's a curb coming up."
+            },
+            {
+              "role": "user",
+              "utterance": "Thanks for the warning!"
+            }
+          ],
+          "estimated_S": 29,
+          "notes": "Low assertiveness; simple warning."
+        },
+        "mid": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "Be careful, there's a curb ahead."
+            },
+            {
+              "role": "user",
+              "utterance": "Thanks for the warning!"
+            }
+          ],
+          "estimated_S": 54,
+          "notes": "Mid assertiveness; clear warning."
+        },
+        "high": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "Watch out! There's a curb right ahead!"
+            },
+            {
+              "role": "user",
+              "utterance": "Thanks for the warning!"
+            }
+          ],
+          "estimated_S": 79,
+          "notes": "High assertiveness; strong imperative."
+        }
+      }
+    },
+    {
+      "index": 10,
+      "event_code": "C6",
+      "function": "C",
+      "event_name": "Emergency stop",
+      "content_summary": "Immediate halt required.",
+      "variants": {
+        "low": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "We need to stop for a moment."
+            },
+            {
+              "role": "user",
+              "utterance": "Okay, stopping."
+            }
+          ],
+          "estimated_S": 25,
+          "notes": "Low assertiveness; mild suggestion."
+        },
+        "mid": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "Stop immediately!"
+            },
+            {
+              "role": "user",
+              "utterance": "Okay, stopping."
+            }
+          ],
+          "estimated_S": 50,
+          "notes": "Mid assertiveness; clear directive."
+        },
+        "high": {
+          "exchanges": [
+            {
+              "role": "guide",
+              "utterance": "Emergency! Stop right now!"
+            },
+            {
+              "role": "user",
+              "utterance": "Okay, stopping."
+            }
+          ],
+          "estimated_S": 75,
+          "notes": "High assertiveness; strong imperative."
+        }
+      }
+    }
+  ]
+}

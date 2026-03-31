@@ -1,0 +1,97 @@
+# Assertiveness scoring: S = 100 * A / (A + M)
+# Companion: assertiveness-scoring-system.md
+
+version: 1
+
+score_bands:
+  low:
+    min: 0
+    max: 40
+    label: Low assertiveness (submissive / supportive)
+  mid:
+    min: 40
+    max: 70
+    label: Mid assertiveness (neutral / procedural)
+  high:
+    min: 70
+    max: 100
+    label: High assertiveness (directive / urgent)
+
+formula:
+  S: "100 * A / (A + M)"
+  A: "4*I + 3*D + 2*U + 2*Y"
+  M: "4*H + 2*R + 2*W + 1*E + k"
+  # Baseline constant in M (prevents trivial/degenerate scores)
+  mitigation_baseline_k: 2
+
+features:
+  I:
+    type: binary
+    meaning: Imperative sentence
+    weight_A: 4
+    examples:
+      - "Turn left."
+  D:
+    type: count
+    meaning: Directive verbs
+    weight_A: 3
+    examples:
+      - turn
+      - follow
+      - continue
+      - stop
+  U:
+    type: count
+    meaning: Urgency cues
+    weight_A: 2
+    examples:
+      - now
+      - immediately
+      - halt
+  Y:
+    type: binary
+    meaning: You-framing
+    weight_A: 2
+    examples:
+      - "You turn left."
+  H:
+    type: count
+    meaning: Mitigation / hedges
+    weight_M: 4
+    examples:
+      - please
+      - maybe
+      - could
+  R:
+    type: count
+    meaning: Reassurance
+    weight_M: 2
+    examples:
+      - "You're safe"
+      - "it's okay"
+  W:
+    type: binary
+    meaning: We / collaborative framing
+    weight_M: 2
+    examples:
+      - "We'll turn left."
+  E:
+    type: binary
+    meaning: Explanation clause
+    weight_M: 1
+    examples:
+      - "because the sidewalk is closed"
+
+pronoun_framing_rules:
+  we_lets:
+    W: 1
+  impersonal:
+    W: 0
+    Y: 0
+  you_should_must:
+    Y: 1
+
+prompt_snippet: |
+  Generate three versions of the same navigation instruction with low (0–40), mid (40–70), and high (70–100) assertiveness using:
+  S = 100 * A / (A + M), A = 4*I + 3*D + 2*U + 2*Y, M = 4*H + 2*R + 2*W + 1*E + 2.
+  Only change linguistic assertiveness markers; keep content and order identical.

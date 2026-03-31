@@ -1,0 +1,37 @@
+Generate the scenario JSON.
+
+language: {{LANGUAGE}}
+setting: {{SETTING}}
+
+Events in narrative order (produce exactly one turn per row, same order):
+{{EVENTS_JSON}}
+
+Continuity: treat all events as **one continuous grocery trip**. Each new turn should **flow** from the previous (brief spatial/temporal bridge in the guide’s opening where natural). No unrelated reset between sub-scenarios.
+
+Return one JSON object:
+
+scenario_meta:
+  bundle_scenario_id (string)
+  run_id (string or null)
+  functions_ordered (array of letters A–G)
+  setting_summary (string — grocery-store trip unless setting overrides)
+  scoring_reference (string — recipe + S=100*A/(A+M))
+
+turns: array, same length as events, each object:
+  index (1-based int)
+  event_code (must match input)
+  function (A–G)
+  event_name (string)
+  content_summary (string — same propositional content for low/mid/high; like an “interaction event” label)
+  variants: object with keys "low", "mid", "high"
+    each value:
+      exchanges: non-empty array of { "role": "guide" | "user", "utterance": string }
+        — same length and same role order for low, mid, high.
+        — every "user" utterance must be **identical** across low/mid/high; only "guide" utterances differ by assertiveness.
+        — user lines should sound **human and event-appropriate**; **do not** repeat the same short ack on every turn—change wording **per event**. Prefer **one** `user` line per variant (`[guide, user]`) unless an F-type event needs more; copy user text verbatim across low/mid/high.
+      estimated_S (number; low in [0,40], mid in [40,70], high in [70,100])
+      notes (short string — recipe/scoring features)
+
+Do not add other top-level keys.
+
+Fill scenario_meta.bundle_scenario_id as {{META_BUNDLE_ID}}, scenario_meta.run_id as {{META_RUN_ID}}, scenario_meta.functions_ordered as {{META_FUNCTIONS_JSON}}.

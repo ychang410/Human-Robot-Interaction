@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/cs8803-srd/scenario-output.json",
+  "title": "GuidedRobotDogScenario",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["scenario_meta", "turns"],
+  "properties": {
+    "scenario_meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bundle_scenario_id",
+        "run_id",
+        "functions_ordered",
+        "setting_summary",
+        "scoring_reference"
+      ],
+      "properties": {
+        "bundle_scenario_id": { "type": "string" },
+        "run_id": { "type": ["string", "null"] },
+        "functions_ordered": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[A-G]$" }
+        },
+        "setting_summary": { "type": "string" },
+        "scoring_reference": { "type": "string" }
+      }
+    },
+    "turns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "index",
+          "event_code",
+          "function",
+          "event_name",
+          "content_summary",
+          "variants"
+        ],
+        "properties": {
+          "index": { "type": "integer", "minimum": 1 },
+          "event_code": {
+            "type": "string",
+            "pattern": "^[A-G][0-9]+$"
+          },
+          "function": { "type": "string", "pattern": "^[A-G]$" },
+          "event_name": { "type": "string" },
+          "content_summary": { "type": "string" },
+          "variants": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["low", "mid", "high"],
+            "properties": {
+              "low": { "$ref": "#/$defs/assertivenessVariant" },
+              "mid": { "$ref": "#/$defs/assertivenessVariant" },
+              "high": { "$ref": "#/$defs/assertivenessVariant" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "dialogueExchange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "utterance"],
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["guide", "user"]
+        },
+        "utterance": { "type": "string" }
+      }
+    },
+    "assertivenessVariant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["exchanges", "estimated_S", "notes"],
+      "properties": {
+        "exchanges": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/dialogueExchange" }
+        },
+        "estimated_S": { "type": "number", "minimum": 0, "maximum": 100 },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

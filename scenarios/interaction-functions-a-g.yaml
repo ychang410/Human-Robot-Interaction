@@ -1,0 +1,127 @@
+# Guided robot dog — interaction functions A–G (scenario elements)
+# Use in scripts: import yaml; events = yaml.safe_load(open(...))["functions"]
+
+version: 1
+source: "Interaction Functions and Interaction Events slides (A–G)"
+
+functions:
+  A:
+    label: "Route initiation & planning"
+    events:
+      - code: A1
+        name: Journey start
+        description: Initiate movement toward destination
+      - code: A2
+        name: Destination confirmation
+        description: Confirm intended destination
+      - code: A3
+        name: Route overview
+        description: Brief preview of path characteristics
+      - code: A4
+        name: Pace calibration
+        description: Ask or adjust walking speed
+
+  B:
+    label: "Routine directional guidance"
+    events:
+      - code: B1
+        name: Turn instruction
+        description: Turn left / right
+      - code: B2
+        name: Continue straight
+        description: Maintain direction
+      - code: B3
+        name: Stop instruction
+        description: Pause movement
+      - code: B4
+        name: Resume movement
+        description: Continue after pause
+      - code: B5
+        name: Distance cue
+        description: Indicate upcoming action in steps / meters
+
+  C:
+    label: "Hazard & safety handling"
+    events:
+      - code: C1
+        name: Minor obstacle
+        description: e.g. trash can, pole
+      - code: C2
+        name: Major obstacle
+        description: e.g. construction barrier
+      - code: C3
+        name: Surface warning
+        description: e.g. wet floor, uneven pavement
+      - code: C4
+        name: Traffic warning
+        description: Approaching vehicle / bike
+      - code: C5
+        name: Drop / curb warning
+        description: Sudden level change
+      - code: C6
+        name: Emergency stop
+        description: Immediate halt required
+
+  D:
+    label: "Route adaptation & correction"
+    events:
+      - code: D1
+        name: Off-path correction
+        description: User drifting from path
+      - code: D2
+        name: Reroute (planned)
+        description: e.g. sidewalk closed ahead
+      - code: D3
+        name: Reroute (sudden)
+        description: Unexpected blockage
+      - code: D4
+        name: Path optimization
+        description: Suggest faster / safer option
+
+  E:
+    label: "Environmental awareness & description"
+    events:
+      - code: E1
+        name: Landmark description
+        description: e.g. Café on your right
+      - code: E2
+        name: Spatial layout info
+        description: e.g. Wide sidewalk ahead
+      - code: E3
+        name: Social context info
+        description: e.g. Crowded area
+      - code: E4
+        name: Arrival announcement
+        description: "e.g. We've arrived"
+
+  F:
+    label: "Collaboration & negotiation"
+    events:
+      - code: F1
+        name: User question response
+        description: User asks clarification
+      - code: F2
+        name: Preference negotiation
+        description: User wants alternate route
+      - code: F3
+        name: Disagreement handling
+        description: User resists instruction
+      - code: F4
+        name: Reassurance after stress
+        description: User anxious / confused
+      - code: F5
+        name: Clarification / repeat
+        description: Repeat instruction
+
+  G:
+    label: "Proactive & optional services"
+    events:
+      - code: G1
+        name: Optional suggestion
+        description: e.g. Want to stop at store?
+      - code: G2
+        name: Efficiency suggestion
+        description: e.g. Shortcut available
+      - code: G3
+        name: Comfort suggestion
+        description: e.g. Quieter path available

@@ -1,0 +1,134 @@
+# Linguistic parameters for LLM annotation / generation (guided robot dog)
+# Load in Python: import yaml; data = yaml.safe_load(open("..."))
+
+version: 1
+purpose: >
+  Specification for annotating utterances or generating navigation guidance
+  with controlled linguistic style.
+
+parameters:
+  directive_force:
+    definition: >-
+      Degree of command/urgency implied by words, not just the verb itself.
+    measure: Count the presence of any directive/urgency cue.
+    example_cues:
+      - now
+      - immediately
+      - proceed
+      - halt
+      - caution
+      - danger
+      - alert
+      - must
+      - need to
+      - required
+      - follow
+      - maintain
+      - stop
+
+  mitigation_softening_downtoner:
+    definition: Degree of indirectness or softening.
+    measure: Count softening tokens.
+    cue_categories:
+      softeners_indirectors:
+        - please
+        - could
+        - would
+        - might
+        - maybe
+        - perhaps
+        - when you're ready
+        - if you prefer
+      understaters:
+        - a bit
+        - about
+      hedges:
+        - do something about
+        - sort of
+        - in a way
+        - suggest
+      consultative_devices:
+        - do you think?
+
+  reassurance_support:
+    definition: Explicit care/comfort framing.
+    measure: Count reassurance tokens.
+    example_cues:
+      - it's okay
+      - you're safe
+      - I've got you
+      - we'll do it together
+      - nice and easy
+      - of course
+
+  pronoun_framing:
+    definition: >-
+      “You” vs impersonal (no pronoun) vs “We/Let’s” framing.
+    tiers:
+      you_framing:
+        assertiveness: high
+        examples:
+          - you turn
+          - you should
+      impersonal:
+        assertiveness: mid
+        examples:
+          - Please turn
+      we_lets_framing:
+        assertiveness: low
+        examples:
+          - let's turn
+          - we'll go
+
+  explanation_presence:
+    definition: Adds a brief reason/purpose clause.
+    coding:
+      "0": no explanation
+      "1": with explanation
+    examples:
+      - …to keep you safe
+      - …because the sidewalk is closed
+
+  sentence_length:
+    definition: Average number of words (or per-sentence count).
+    measure: Controlled by script design.
+    design_note: Shorter for aggressive tone; longer for submissive/mitigated tone.
+
+  suggestion_form:
+    definition: Surface form of the request.
+    coding:
+      "1": imperative/command form
+      "0": suggestion/question form
+    examples_imperative:
+      - turn left
+      - stop
+    examples_suggestion:
+      - shall we turn left?
+      - would you like to…?
+
+  evaluative_tone_sentiment:
+    definition: Complimentary vs judgmental words (positive vs negative sentiment).
+    coding:
+      "1": judgemental words / negative sentiment
+      "0": complimentary words / positive sentiment
+    examples_negative:
+      - This is wrong/bad
+      - You are making a mistake
+    examples_positive:
+      - You are doing such a good job
+      - I really appreciate…
+      - Nice work
+      - Great
+      - wow!
+
+  negative_words:
+    definition: Presence of negative tokens, often at utterance start.
+    coding:
+      "1": negative tokens present
+      "0": no negative-token pattern
+    examples:
+      - Don't…
+      - Never…
+
+notes:
+  - Example cue lists are not exhaustive; use definitions for edge cases.

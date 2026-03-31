@@ -1,0 +1,46 @@
+# Frozen partitions of interaction functions A–G (2 + 2 + 3 functions per draw).
+# Each scenario = chain functions in `functions_ordered` (e.g. C then D), then expand
+# to event codes per scenarios/interaction-functions-a-g.yaml (C1..C6, etc.).
+
+version: 1
+frozen_at: "2026-03-31"
+note: >
+  Three independent random shuffles of A–G, split sequentially into sizes 2, 2, 3.
+  Function order within each scenario is the order listed below.
+
+runs:
+  - id: run_1
+    scenarios:
+      - id: run_1_scenario_1
+        size: 2
+        functions_ordered: [C, D]
+      - id: run_1_scenario_2
+        size: 2
+        functions_ordered: [G, B]
+      - id: run_1_scenario_3
+        size: 3
+        functions_ordered: [E, A, F]
+
+  - id: run_2
+    scenarios:
+      - id: run_2_scenario_1
+        size: 2
+        functions_ordered: [C, D]
+      - id: run_2_scenario_2
+        size: 2
+        functions_ordered: [E, G]
+      - id: run_2_scenario_3
+        size: 3
+        functions_ordered: [B, A, F]
+
+  - id: run_3
+    scenarios:
+      - id: run_3_scenario_1
+        size: 2
+        functions_ordered: [C, F]
+      - id: run_3_scenario_2
+        size: 2
+        functions_ordered: [D, A]
+      - id: run_3_scenario_3
+        size: 3
+        functions_ordered: [E, G, B]

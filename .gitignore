@@ -1,0 +1,8 @@
+apikey.txt
+.env
+.env.local
+out/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
